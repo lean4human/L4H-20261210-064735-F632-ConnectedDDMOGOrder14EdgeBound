@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-064735-F632-ConnectedDDMOGOrder14EdgeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every difference distance magic oriented graph with 14 vertices and a connected underlying undirected graph has at least 24 edges.",
+          "title": "Aceska–Lort–Ripperger conjecture on the edge bound for connected 14-vertex DDMOGs",
+          "value": "This tests whether the construction in Figure 6 attains the minimum edge count at order 14."
+        },
+        "zh": {
+          "statement": "任意有 14 个顶点且底层无向图连通的差分距离幻定向图，至少有 24 条边。",
+          "title": "Aceska–Lort–Ripperger 的十四顶点连通差分距离幻定向图边数猜想",
+          "value": "这一猜想判断图 6 的构造是否达到十四顶点连通差分距离幻定向图的最少边数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger"
+        ],
+        "locator": "arXiv:2606.16001v3, §4, p. 25, paragraph beginning “Another question we have encountered as we were writing this paper”. See §2, Figure 6 and Remark 2, p. 9, for the 24-edge construction.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort and Ripperger give the connected 14-vertex example with 24 edges in Figure 6 and Remark 2. The pinned TrureTuring declaration `AceskaLortRippergerSparsest14.result` certifies a connected example with 23 edges and refutes their lower bound.",
+        "revision": "e18ffe25344194855be08b276e8316ecac973db3",
+        "sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3"
+      },
+      "state": "preparing",
+      "target_digest": "3053835302e0f0930418b62f6ccf13fc6dca695b85626ab312cdac931cd5551a"
+    }
+  }
 }
