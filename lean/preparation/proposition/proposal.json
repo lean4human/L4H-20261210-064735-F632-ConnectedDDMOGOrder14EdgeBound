@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is an orientation of a finite simple graph.",
+      "id": "orientation",
+      "lean_fragment": "Std.Asymm D.Adj →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every difference distance magic oriented graph with 14 vertices and a connected underlying undirected graph has at least 24 edges.",
+      "id": "order-and-connectivity",
+      "lean_fragment": "∀ (D : Digraph (Fin 14)) (f : Fin 14 → ℤ),\n    Std.Asymm D.Adj →\n      (SimpleGraph.fromRel (fun u v => D.Adj u v ∨ D.Adj v u)).Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A difference distance magic labeling is a bijection $f\\colon V\\to\\{1,\\ldots,14\\}$",
+      "id": "consecutive-labels",
+      "lean_fragment": "Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of the labels of its incoming neighbors minus the sum of the labels of its outgoing neighbors",
+      "id": "signed-vertex-weight",
+      "lean_fragment": "(∑ y, if y ∈ {y | D.Adj y x} then f y else 0) -\n    (∑ y, if y ∈ {y | D.Adj x y} then f y else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A difference distance magic labeling is a bijection $f\\colon V\\to\\{1,\\ldots,14\\}$ for which there is a common $k\\in\\mathbb{N}$ such that for every vertex the sum of the labels of its incoming neighbors minus the sum of the labels of its outgoing neighbors equals $k$.",
+      "id": "common-natural-weight",
+      "lean_fragment": "DDMOG14.IsConsecutiveLabeling f ∧ ∃ k : ℕ, ∀ x : V, DDMOG14.weight D f x = (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has at least 24 edges.",
+      "id": "edge-lower-bound",
+      "lean_fragment": "DDMOG14.IsDDMLabeling D f → 24 ≤ DDMOG14.edgeCount D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e18ffe25344194855be08b276e8316ecac973db3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the conjectured 24-edge lower bound for all connected orientations of order fourteen that have a difference distance magic labeling.",
+      "credit": "Roza Aceska, McKailyn Lort and Allison Ripperger posed the conjecture in arXiv:2606.16001v3. TrureTuring contributors gave a formal disproof via a 23-edge example.",
+      "motivation": "Figure 6 gives a connected example on fourteen vertices with 24 edges. The authors ask whether connected difference distance magic oriented graphs of that order can be any sparser.",
+      "statement": "Every difference distance magic oriented graph with 14 vertices and a connected underlying undirected graph has at least 24 edges.",
+      "title": "Aceska–Lort–Ripperger conjecture on the edge bound for connected 14-vertex DDMOGs"
+    },
+    "zh": {
+      "contribution": "Lean 目标把图 6 的极小性猜想写成普遍下界，适用于所有具有差分距离幻标号、底层无向图连通的十四顶点定向图。",
+      "credit": "Roza Aceska、McKailyn Lort 与 Allison Ripperger 在 arXiv:2606.16001v3 提出猜想。TrureTuring 贡献者给出了经形式化的二十三边反例。",
+      "motivation": "图 6 给出十四顶点、二十四条边的连通例子。作者问同阶连通差分距离幻定向图的边数能否更少。",
+      "statement": "任意有 14 个顶点且底层无向图连通的差分距离幻定向图，至少有 24 条边。",
+      "title": "Aceska–Lort–Ripperger 的十四顶点连通差分距离幻定向图边数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-064735-F632-ConnectedDDMOGOrder14EdgeBound",
+  "review_scope": {
+    "boundary_cases": "Asymmetry excludes loops and opposite arcs. Connectivity on fourteen vertices excludes isolated vertices. The label endpoints are included and the common weight may equal zero.",
+    "correspondence": {
+      "conclusion": "Every qualifying orientation has at least 24 edges. The existence example in Figure 6 is already given in the source.",
+      "correspondence": "The target uses Fin 14 and asymmetry, tests connectivity after forgetting edge directions, and uses the stipulated label interval and signed weight. Asymmetry equates the arc count and the underlying edge count.",
+      "definitions": "Section 1.1 defines orientations, their underlying graphs, consecutive bijective DDM labeling and the incoming-minus-outgoing weight with one common natural constant.",
+      "hypotheses": "The frozen statement and assumptions require order fourteen, a simple orientation, connectedness of its underlying graph and existence of one bijective DDM labeling.",
+      "reviewer": "site-review-VXzu2Et1KeEWe3-psxAAv7Ve-XSEZUTS88Ow3KQGT4A",
+      "scope": "This is the Figure 6 lower-bound conjecture from the three-author paper. The all-orders sparsity question and the exact minimum at order fourteen have distinct statements.",
+      "source_statement": "Section 4, p. 25 conjectures edge minimality of Figure 6 in the context of connected DDMOGs. Remark 2, p. 9 records fourteen vertices and 24 edges."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its local weight, labeling and edge-count definitions state the hypotheses and conclusion. The separately pinned TrureTuring result applies in the disproof submission.",
+    "domains": "A finite vertex set of cardinality fourteen is represented by Fin 14. Labels are integers from 1 through 14, vertex weights are integers and the common constant is natural.",
+    "nonvacuity": "Figure 6 and Remark 2 describe an example on the stated domain with exactly 24 edges. The recorded TrureTuring witness also satisfies the antecedents and has 23 edges.",
+    "preparer": "site-publication-e18ffe25344194855be08b276e8316ecac973db3",
+    "reviewer": "site-review-VXzu2Et1KeEWe3-psxAAv7Ve-XSEZUTS88Ow3KQGT4A",
+    "source_sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3",
+    "target_digest": "3053835302e0f0930418b62f6ccf13fc6dca695b85626ab312cdac931cd5551a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger"
+    ],
+    "locator": "arXiv:2606.16001v3, §4, p. 25, paragraph beginning “Another question we have encountered as we were writing this paper”. See §2, Figure 6 and Remark 2, p. 9, for the 24-edge construction.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort and Ripperger give the connected 14-vertex example with 24 edges in Figure 6 and Remark 2. The pinned TrureTuring declaration `AceskaLortRippergerSparsest14.result` certifies a connected example with 23 edges and refutes their lower bound.",
+    "revision": "e18ffe25344194855be08b276e8316ecac973db3",
+    "sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3"
+  },
+  "source_digest": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3",
+  "sources": {
+    "README.md": {
+      "sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Sum of incoming labels minus the sum of outgoing labels. -/\nnoncomputable def DDMOG14.weight {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if y ∈ {y | D.Adj y x} then f y else 0) -\n    (∑ y, if y ∈ {y | D.Adj x y} then f y else 0)\n\n/-- Bijection onto the consecutive labels from 1 to the number of vertices. -/\ndef DDMOG14.IsConsecutiveLabeling {V : Type} [Fintype V] (f : V → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ))\n\n/-- The weights of a difference distance magic labeling agree at all vertices. -/\ndef DDMOG14.IsDDMLabeling {V : Type} [Fintype V] (D : Digraph V) (f : V → ℤ) : Prop :=\n  DDMOG14.IsConsecutiveLabeling f ∧ ∃ k : ℕ, ∀ x : V, DDMOG14.weight D f x = (k : ℤ)\n\nopen Classical in\n/-- In an orientation, each underlying edge contributes one directed edge. -/\nnoncomputable def DDMOG14.edgeCount {V : Type} [Fintype V] (D : Digraph V) : ℕ :=\n  Fintype.card {e : V × V // D.Adj e.1 e.2}\n\n/-- The lower bound conjectured for the fourteen-vertex construction in Figure 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D : Digraph (Fin 14)) (f : Fin 14 → ℤ),\n    Std.Asymm D.Adj →\n      (SimpleGraph.fromRel (fun u v => D.Adj u v ∨ D.Adj v u)).Connected →\n      DDMOG14.IsDDMLabeling D f → 24 ≤ DDMOG14.edgeCount D\n",
+    "state": "preparing",
+    "target_digest": "3053835302e0f0930418b62f6ccf13fc6dca695b85626ab312cdac931cd5551a"
+  },
+  "target_id": "proposition"
+}

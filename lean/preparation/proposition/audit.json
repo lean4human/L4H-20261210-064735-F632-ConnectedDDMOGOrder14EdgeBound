@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Taking u and v equal excludes loops. Taking distinct vertices excludes both directions occurring together, and the relation excludes multiplicity.",
+      "clause": "orientation",
+      "conclusion": "The asymmetry antecedent restricts the universal 24-edge lower bound to orientations of simple graphs.",
+      "definitions": "Adjacency is a binary relation on the vertices. Each pair in the relation represents a single arc.",
+      "dependencies": "This obligation uses Mathlib Digraph and Std.Asymm. The graph is supplied directly by the universal quantifier.",
+      "hypotheses": "For all u and v, an arc from u to v excludes an arc from v to u. This is exactly Std.Asymm D.Adj.",
+      "nonvacuity": "Figure 6 supplies an orientation on fourteen vertices. The pinned 23-edge witness also satisfies asymmetry.",
+      "quantifiers": "Every digraph on Fin 14 is tested, with asymmetry required for its adjacency relation.",
+      "scope_and_credit": "The graph convention comes from Aceska, Lort and Ripperger, §1.1, pp. 1–2 of arXiv:2606.16001v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 14 has exactly fourteen vertices. With Connected, every vertex lies in the same component, so an isolated vertex is excluded at this order.",
+      "clause": "order-and-connectivity",
+      "conclusion": "For each qualifying graph, existence of a DDM labeling suffices for the bound because its edge count depends only on D.",
+      "definitions": "SimpleGraph.fromRel forgets the arc direction through the disjunction of D.Adj u v and D.Adj v u and keeps the same vertices.",
+      "dependencies": "Fin 14 gives the cardinality, and Mathlib SimpleGraph.fromRel and Connected express the underlying undirected graph condition.",
+      "hypotheses": "The antecedents require an orientation, connectedness of the underlying simple graph and a DDM labeling of that same orientation.",
+      "nonvacuity": "The Figure 6 construction in the paper and the pinned 23-edge orientation both have a connected underlying graph on fourteen vertices.",
+      "quantifiers": "The target ranges over all D on Fin 14 and all integer-valued f. Any fourteen-vertex orientation and labeling can be transported to Fin 14.",
+      "scope_and_credit": "The connectivity scope follows Aceska, Lort and Ripperger’s question in §4, p. 25. The earlier §2, p. 7 Figure 6 reference leaves it implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes both endpoints 1 and 14. Vertex indices start at 0 while f takes integer labels starting at 1.",
+      "clause": "consecutive-labels",
+      "conclusion": "The lower bound applies to D when a labeling f satisfies this bijection and the common-weight condition.",
+      "definitions": "With V set to Fin 14, the integer interval in the target is exactly the set of fourteen labels from 1 through 14.",
+      "dependencies": "Mathlib Set.BijOn, Set.Icc and Fintype.card give the bijection and interval without importing the cited certificate.",
+      "hypotheses": "A DDM labeling must be bijective onto this interval, with distinct labels at distinct vertices and every prescribed label used.",
+      "nonvacuity": "The consecutive labels of the cited witness use v.val + 1 and its labels_consecutive declaration verifies the bijection.",
+      "quantifiers": "For each D and proposed f, Set.BijOn applies over every vertex and all integers in the specified closed interval.",
+      "scope_and_credit": "The consecutive labeling is the authors’ DDM definition in §1.1, p. 2, specialized to the fourteen vertices of Figure 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing arc contributes zero. An empty neighborhood has sum zero, and subtraction is performed in ℤ even when the result is negative.",
+      "clause": "signed-vertex-weight",
+      "conclusion": "The resulting integer is the weight compared with the common k at vertex x. The two arc directions occur in the source’s order.",
+      "definitions": "D.Adj y x selects incoming labels and D.Adj x y selects outgoing labels. The weight is the first sum minus the second in the integers.",
+      "dependencies": "The weight definition uses Mathlib finite sums and integer subtraction, with classical decisions for the adjacency predicates.",
+      "hypotheses": "The weight uses the same orientation and label function that satisfy the graph and consecutive labeling antecedents.",
+      "nonvacuity": "The upstream witness_weights declaration records zero weight at each of the fourteen vertices under this signed sum.",
+      "quantifiers": "For every vertex x, both sums range over the whole finite vertex set. Each adjacency predicate selects its contributing neighbors.",
+      "scope_and_credit": "The sign and neighborhood definitions are from Aceska, Lort and Ripperger, §1.1, pp. 1–2, under wt and N⁺/N⁻.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean ℕ includes zero. This matches §1.1, which explicitly observes that the common weight equals zero.",
+      "clause": "common-natural-weight",
+      "conclusion": "The common-weight and labeling conjunction is the full DDM labeling antecedent for the universal edge bound.",
+      "definitions": "IsDDMLabeling combines the consecutive bijection with equality of each integer vertex weight to the integer coercion of k.",
+      "dependencies": "The only local definitions used here are DDMOG14.IsConsecutiveLabeling and DDMOG14.weight, with the standard cast from ℕ to ℤ.",
+      "hypotheses": "The shared k belongs to the same labeling and graph. Every vertex must meet the equality, including all fourteen vertices of Fin 14.",
+      "nonvacuity": "The pinned witness_ddm uses k = 0 with the consecutive labeling and the all-vertex weight certificate.",
+      "quantifiers": "For each candidate f there is one k in ℕ, with its existential quantifier outside the universal quantifier over vertices.",
+      "scope_and_credit": "The shared natural number is from the paper’s §1.1 definition. The formal counterexample instantiating it is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at 24 satisfies the weak inequality. The fixed witness’s 23 edges violate it. The paper separately asks for the exact minimum.",
+      "clause": "edge-lower-bound",
+      "conclusion": "The target concludes 24 ≤ DDMOG14.edgeCount D. Figure 6 and Remark 2 supply the 24-edge attainment used to express the conjecture as a lower bound.",
+      "definitions": "DDMOG14.edgeCount counts adjacent ordered pairs. Asymmetry gives one ordered representative for every edge in the underlying graph.",
+      "dependencies": "The bound uses the finite cardinality of adjacency pairs in the frozen target. The reference to result supplies the later proof submission.",
+      "hypotheses": "The claimed lower bound applies given asymmetry, underlying connectivity and a valid DDM labeling, all on the same graph of order fourteen.",
+      "nonvacuity": "Figure 6 provides a qualifying example with 24 edges. The recorded TrureTuring result applies the hypotheses to a qualifying example with 23 edges.",
+      "quantifiers": "The bound is universal over orientations and qualifying labelings, so a single satisfying pair with fewer than 24 edges refutes it.",
+      "scope_and_credit": "The Figure 6 minimality conjecture belongs to the three paper authors. TrureTuring’s fixed result is credited for the complete disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d002446e5c19481037ef77eac8916ab9a36a0eb0f8c1e64aa968a01efa5712a",
+  "repository": "lean4human/L4H-20261210-064735-F632-ConnectedDDMOGOrder14EdgeBound",
+  "reviewer_operation": "site-review-VXzu2Et1KeEWe3-psxAAv7Ve-XSEZUTS88Ow3KQGT4A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s statement and assumptions cover the entire connected order-fourteen conjecture, taking the 24-edge count from Figure 6 and Remark 2. The six audit entries cover the simple orientation, the fixed vertex count and underlying connectivity, the consecutive labeling, the signed weight, one shared natural constant, and the lower bound on edges. Section 4, p. 25 gives the connected scope and §1.1 defines the graph and labeling terms. The general minimum questions in §4 are separately identified in the review evidence. The original authors are credited for the conjecture and its motivating construction, with the fixed TrureTuring result credited for disproof.",
+  "source_digest": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3",
+  "target_id": "proposition"
+}
