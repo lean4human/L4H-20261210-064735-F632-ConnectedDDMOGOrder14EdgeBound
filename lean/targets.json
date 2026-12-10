@@ -24,6 +24,30 @@
           "value": "这一猜想判断图 6 的构造是否达到十四顶点连通差分距离幻定向图的最少边数。"
         }
       },
+      "review": {
+        "boundary_cases": "Asymmetry excludes loops and opposite arcs. Connectivity on fourteen vertices excludes isolated vertices. The label endpoints are included and the common weight may equal zero.",
+        "correspondence": {
+          "conclusion": "Every qualifying orientation has at least 24 edges. The existence example in Figure 6 is already given in the source.",
+          "correspondence": "The target uses Fin 14 and asymmetry, tests connectivity after forgetting edge directions, and uses the stipulated label interval and signed weight. Asymmetry equates the arc count and the underlying edge count.",
+          "definitions": "Section 1.1 defines orientations, their underlying graphs, consecutive bijective DDM labeling and the incoming-minus-outgoing weight with one common natural constant.",
+          "hypotheses": "The frozen statement and assumptions require order fourteen, a simple orientation, connectedness of its underlying graph and existence of one bijective DDM labeling.",
+          "reviewer": "site-review-VXzu2Et1KeEWe3-psxAAv7Ve-XSEZUTS88Ow3KQGT4A",
+          "scope": "This is the Figure 6 lower-bound conjecture from the three-author paper. The all-orders sparsity question and the exact minimum at order fourteen have distinct statements.",
+          "source_statement": "Section 4, p. 25 conjectures edge minimality of Figure 6 in the context of connected DDMOGs. Remark 2, p. 9 records fourteen vertices and 24 edges."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its local weight, labeling and edge-count definitions state the hypotheses and conclusion. The separately pinned TrureTuring result applies in the disproof submission.",
+        "domains": "A finite vertex set of cardinality fourteen is represented by Fin 14. Labels are integers from 1 through 14, vertex weights are integers and the common constant is natural.",
+        "evidence": {
+          "audit_sha256": "ffd1f5e4c86c3e80db0778f88381cc6836f00bcf784856917a9ffc9987314719",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d002446e5c19481037ef77eac8916ab9a36a0eb0f8c1e64aa968a01efa5712a"
+        },
+        "nonvacuity": "Figure 6 and Remark 2 describe an example on the stated domain with exactly 24 edges. The recorded TrureTuring witness also satisfies the antecedents and has 23 edges.",
+        "preparer": "site-publication-e18ffe25344194855be08b276e8316ecac973db3",
+        "reviewer": "site-review-VXzu2Et1KeEWe3-psxAAv7Ve-XSEZUTS88Ow3KQGT4A",
+        "source_sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3",
+        "target_digest": "3053835302e0f0930418b62f6ccf13fc6dca695b85626ab312cdac931cd5551a"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -36,7 +60,7 @@
         "revision": "e18ffe25344194855be08b276e8316ecac973db3",
         "sha256": "ebdb8a6d9a9a70e52bcdbbd7c71e8b1ebe93cb26470d50f75aad76c4d859a8d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3053835302e0f0930418b62f6ccf13fc6dca695b85626ab312cdac931cd5551a"
     }
   }
